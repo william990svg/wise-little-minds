@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://william990svg.github.io/wise-little-minds/sitemap.xml
