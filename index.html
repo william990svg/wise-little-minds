@@ -260,7 +260,7 @@
     <p class="sub">Fresh episodes from Wise Little Minds.</p>
     <div class="video-grid">
       <article class="video-card">
-        <video id="video-ep1" controls preload="metadata" poster="videos/a-little-bite-beautiful-sunnah.jpg" src="videos/a-little-bite-beautiful-sunnah.mp4"></video>
+        <video id="video-ep1" controls controlslist="nodownload" preload="metadata" poster="videos/a-little-bite-beautiful-sunnah.jpg" src="videos/a-little-bite-beautiful-sunnah.mp4"></video>
         <div class="video-info">
           <span class="badge">Episode 1</span>
           <h3>A Little Bite. A Beautiful Sunnah.</h3>
@@ -274,7 +274,7 @@
         </div>
       </article>
       <article class="video-card">
-        <video id="video-ep2" controls preload="metadata" poster="videos/say-bismillah.jpg" src="videos/say-bismillah.mp4"></video>
+        <video id="video-ep2" controls controlslist="nodownload" preload="metadata" poster="videos/say-bismillah.jpg" src="videos/say-bismillah.mp4"></video>
         <div class="video-info">
           <span class="badge">Episode 2</span>
           <h3>Say Bismillah</h3>
@@ -803,6 +803,10 @@
       var t = document.getElementById(btn.getAttribute('data-target'));
       if (t) t.scrollIntoView({ behavior:'smooth', block:'start' });
     });
+  });
+  /* Block right-click save on videos (casual-copy deterrent) */
+  document.querySelectorAll('video').forEach(function(v){
+    v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   });
 
   /* Good Deed of the Day — daily deed + localStorage streak */
