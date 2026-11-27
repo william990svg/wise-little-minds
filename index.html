@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Monetag Popunder — WLM Popunder (12366235) -->
+  <script>(function(s){s.dataset.zone='12366235',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <!-- Monetag Push Notifications — WLM Push (12366249) -->
+  <script src="https://5gvci.com/act/files/tag.min.js?z=12366249" data-cfasync="false" async></script>
+  <!-- Monetag Vignette Banner — WLM Vignette (12366321) -->
+  <script>(function(s){s.dataset.zone='12366321',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wise Little Minds — Islamic stories that grow wise little minds.</title>
@@ -143,11 +149,15 @@
   /* ---------- Video actions ---------- */
   .video-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
   .btn-copy{background:#fff;border:2px solid var(--green);color:var(--green-deep);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer}
+  .sponsored-note{text-align:center;margin-top:20px}
+  .btn-sponsored{display:inline-block;background:#fff;border:2px dashed var(--green);color:var(--green-deep);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none}
   .btn-copy:hover{background:#e6f4ee}
   .teaser-note{color:var(--muted);font-size:.9rem;margin-top:12px}
 
   /* ---------- Quiz ---------- */
   .quiz-box{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+  .quiz-box + .quiz-box{margin-top:28px}
+  .quiz-ep{font-size:1.05rem;color:var(--green-deep);margin:2px 0 14px}
   .quiz-q{margin-bottom:22px}
   .quiz-q h3{font-size:1.08rem;margin-bottom:12px}
   .quiz-opts{display:flex;flex-direction:column;gap:9px}
@@ -246,7 +256,7 @@
       <article class="video-card">
         <video controls preload="metadata" poster="videos/a-little-bite-beautiful-sunnah.jpg" src="videos/a-little-bite-beautiful-sunnah.mp4"></video>
         <div class="video-info">
-          <span class="badge">Featured</span>
+          <span class="badge">Episode 1</span>
           <h3>A Little Bite. A Beautiful Sunnah.</h3>
           <span class="dur">1:10</span>
           <p>Amina drops a piece of bread and learns the sunnah of picking it up, cleaning off any dirt, and eating it. Based on Sahih Muslim 2033d.</p>
@@ -259,7 +269,7 @@
       <article class="video-card">
         <video controls preload="metadata" poster="videos/say-bismillah.jpg" src="videos/say-bismillah.mp4"></video>
         <div class="video-info">
-          <span class="badge">New</span>
+          <span class="badge">Episode 2</span>
           <h3>Say Bismillah</h3>
           <span class="dur">1:06</span>
           <p>Amina learns to say Bismillah before everything she does — six little moments, from a lost kitten to a football game, and every time Shaytan disappears.</p>
@@ -272,10 +282,11 @@
       <article class="episode-card">
         <div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M33 3a21 21 0 1 0 0 42 17 17 0 1 1 0-42z" fill="#fff8e1"/><path d="M39 8l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#fff8e1"/></svg></div>
         <span class="badge">Coming soon</span>
-        <h3>Next Episode</h3>
+        <h3>Episode 3</h3>
         <p>A brand-new story is on its way. Stay tuned!</p>
       </article>
     </div>
+    <p class="sponsored-note"><a class="btn-sponsored" href="https://uplcm.com/4/12366323" target="_blank" rel="noopener sponsored">SPONSORED — See today's offer</a></p>
   </div>
 </section>
 
@@ -317,10 +328,16 @@
 <section id="quiz">
   <div class="wrap">
     <h2>Test Yourself!</h2>
-    <p class="sub">Did you watch the video? Answer and earn your star.</p>
+    <p class="sub">Pick an episode, answer, and earn your star.</p>
     <div class="quiz-box" id="quiz-box">
+      <h3 class="quiz-ep">Episode 1 — A Little Bite. A Beautiful Sunnah.</h3>
       <div id="quiz-questions"></div>
       <div class="quiz-score" id="quiz-score"></div>
+    </div>
+    <div class="quiz-box" id="quiz-box-2">
+      <h3 class="quiz-ep">Episode 2 — Say Bismillah</h3>
+      <div id="quiz-questions-2"></div>
+      <div class="quiz-score" id="quiz-score-2"></div>
     </div>
   </div>
 </section>
@@ -695,56 +712,67 @@
     { q:'Why do we not leave fallen food for Shaytan?', options:['Because Shaytan does not like bread.','Because the floor is dirty.','Because food is a blessing from Allah and we should not waste it.'], answer:2 },
     { q:'What do we say after eating?', options:['Bismillah','Goodbye','Alhamdulillah'], answer:2 }
   ];
-  var quizBox = document.getElementById('quiz-questions');
-  var quizScoreEl = document.getElementById('quiz-score');
-  var quizScore = 0, quizAnswered = 0;
-  if (quizBox) {
-    quizData.forEach(function(item, qi){
-      var qDiv = document.createElement('div');
-      qDiv.className = 'quiz-q';
-      var h = document.createElement('h3');
-      h.textContent = (qi + 1) + '. ' + item.q;
-      qDiv.appendChild(h);
-      var optsDiv = document.createElement('div');
-      optsDiv.className = 'quiz-opts';
-      var fb = document.createElement('p');
-      fb.className = 'quiz-feedback';
-      item.options.forEach(function(opt, oi){
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'quiz-opt';
-        btn.textContent = opt;
-        btn.addEventListener('click', function(){
-          if (qDiv.dataset.done) return;
-          qDiv.dataset.done = '1';
-          var btns = optsDiv.querySelectorAll('.quiz-opt');
-          btns.forEach(function(b){ b.disabled = true; });
-          if (oi === item.answer) {
-            btn.classList.add('correct');
-            fb.textContent = 'Correct! MashaAllah!';
-            fb.classList.add('good');
-            quizScore++;
-          } else {
-            btn.classList.add('wrong');
-            btns[item.answer].classList.add('correct');
-            fb.textContent = 'Not quite — the right answer is: ' + item.options[item.answer];
-            fb.classList.add('bad');
-          }
-          quizAnswered++;
-          if (quizAnswered === quizData.length) {
-            quizScoreEl.textContent = quizScore === quizData.length
-              ? '★ You got ' + quizScore + ' out of ' + quizData.length + ' — MashaAllah, little star! ★'
-              : 'You got ' + quizScore + ' out of ' + quizData.length + ' — well done! Watch the video again and try for 5 stars!';
-            quizScoreEl.style.display = 'block';
-          }
+  var quizData2 = [
+    { q:'What does Amina do when Shaytan tells her to keep the kitten she found?', options:['She keeps the kitten.','She says "No" and gives the kitten to her mother.','She hides the kitten.'], answer:1 },
+    { q:'What does Amina say before playing the game?', options:['Alhamdulillah','Good luck','Bismillah'], answer:2 },
+    { q:'In class, what does Amina do with the funny note about her classmate?', options:['She passes it around so everyone laughs.','She tears it up and says she will not make fun of her.','She reads it out loud.'], answer:1 },
+    { q:'What does Amina do before buying the toy on the tablet?', options:['She buys it quickly before Mama notices.','She asks her Mama first.','She hides the tablet.'], answer:1 },
+    { q:'What happens every time Amina says Bismillah?', options:['Shaytan gets stronger.','Shaytan disappears.','Nothing happens.'], answer:1 }
+  ];
+  function buildQuiz(qId, sId, data){
+    var quizBox = document.getElementById(qId);
+    var quizScoreEl = document.getElementById(sId);
+    var quizScore = 0, quizAnswered = 0;
+    if (quizBox) {
+      data.forEach(function(item, qi){
+        var qDiv = document.createElement('div');
+        qDiv.className = 'quiz-q';
+        var h = document.createElement('h3');
+        h.textContent = (qi + 1) + '. ' + item.q;
+        qDiv.appendChild(h);
+        var optsDiv = document.createElement('div');
+        optsDiv.className = 'quiz-opts';
+        var fb = document.createElement('p');
+        fb.className = 'quiz-feedback';
+        item.options.forEach(function(opt, oi){
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', function(){
+            if (qDiv.dataset.done) return;
+            qDiv.dataset.done = '1';
+            var btns = optsDiv.querySelectorAll('.quiz-opt');
+            btns.forEach(function(b){ b.disabled = true; });
+            if (oi === item.answer) {
+              btn.classList.add('correct');
+              fb.textContent = 'Correct! MashaAllah!';
+              fb.classList.add('good');
+              quizScore++;
+            } else {
+              btn.classList.add('wrong');
+              btns[item.answer].classList.add('correct');
+              fb.textContent = 'Not quite — the right answer is: ' + item.options[item.answer];
+              fb.classList.add('bad');
+            }
+            quizAnswered++;
+            if (quizAnswered === data.length) {
+              quizScoreEl.textContent = quizScore === data.length
+                ? '★ You got ' + quizScore + ' out of ' + data.length + ' — MashaAllah, little star! ★'
+                : 'You got ' + quizScore + ' out of ' + data.length + ' — well done! Watch the video again and try for 5 stars!';
+              quizScoreEl.style.display = 'block';
+            }
+          });
+          optsDiv.appendChild(btn);
         });
-        optsDiv.appendChild(btn);
+        qDiv.appendChild(optsDiv);
+        qDiv.appendChild(fb);
+        quizBox.appendChild(qDiv);
       });
-      qDiv.appendChild(optsDiv);
-      qDiv.appendChild(fb);
-      quizBox.appendChild(qDiv);
-    });
+    }
   }
+  buildQuiz('quiz-questions', 'quiz-score', quizData);
+  buildQuiz('quiz-questions-2', 'quiz-score-2', quizData2);
 
   /* Good Deed of the Day — daily deed + localStorage streak */
   var deeds = [
