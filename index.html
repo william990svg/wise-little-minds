@@ -290,6 +290,19 @@
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
+      <article class="video-card">
+        <video controls preload="metadata" poster="videos/say-bismillah.jpg" src="videos/say-bismillah.mp4"></video>
+        <div class="video-info">
+          <span class="badge">New</span>
+          <h3>Say Bismillah</h3>
+          <span class="dur">1:06</span>
+          <p>Amina learns to say Bismillah before everything she does — six little moments, from a lost kitten to a football game, and every time Shaytan disappears.</p>
+          <div class="video-actions">
+            <button class="btn-copy" type="button" id="copy-link-2">Copy Video Link</button>
+          </div>
+          <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
+        </div>
+      </article>
       <article class="episode-card">
         <div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M33 3a21 21 0 1 0 0 42 17 17 0 1 1 0-42z" fill="#fff8e1"/><path d="M39 8l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#fff8e1"/></svg></div>
         <span class="badge">Coming soon</span>
@@ -647,9 +660,8 @@
     document.getElementById('signup-thanks').style.display = 'block';
   });
 
-  /* Copy video link (clipboard with fallback) */
-  var copyBtn = document.getElementById('copy-link');
-  if (copyBtn) {
+  /* Copy video link (clipboard with fallback) — all .btn-copy buttons */
+  document.querySelectorAll('.btn-copy').forEach(function(copyBtn){
     copyBtn.addEventListener('click', function(){
       var url = window.location.href.split('#')[0];
       function done(){
@@ -673,7 +685,7 @@
         done();
       }
     });
-  }
+  });
 
   /* Kids' quiz — 5 questions, instant feedback, final score */
   var quizData = [
