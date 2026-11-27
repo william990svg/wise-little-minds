@@ -130,6 +130,35 @@
   .feature-card .fact{font-size:1.08rem;margin:16px 0 20px;min-height:78px}
   @media (max-width:720px){.feature-grid{grid-template-columns:1fr}}
 
+  /* ---------- Video actions ---------- */
+  .video-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .btn-copy{background:#fff;border:2px solid var(--green);color:var(--green-deep);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer}
+  .btn-copy:hover{background:#e6f4ee}
+  .teaser-note{color:var(--muted);font-size:.9rem;margin-top:12px}
+
+  /* ---------- Quiz ---------- */
+  .quiz-box{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+  .quiz-q{margin-bottom:22px}
+  .quiz-q h3{font-size:1.08rem;margin-bottom:12px}
+  .quiz-opts{display:flex;flex-direction:column;gap:9px}
+  .quiz-opt{text-align:left;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:.97rem;cursor:pointer;font-weight:600;color:var(--ink);transition:all .15s ease}
+  .quiz-opt:hover:not(:disabled){border-color:var(--green)}
+  .quiz-opt:disabled{cursor:default;opacity:.75}
+  .quiz-opt.correct{border-color:var(--green);background:#e6f4ee;color:var(--green-deep)}
+  .quiz-opt.wrong{border-color:#c0392b;background:#fdecea;color:#922b21}
+  .quiz-feedback{font-weight:700;margin-top:10px;min-height:1.4em}
+  .quiz-feedback.good{color:var(--green)}
+  .quiz-feedback.bad{color:#922b21}
+  .quiz-score{display:none;text-align:center;font-size:1.2rem;font-weight:800;color:var(--green-deep);background:linear-gradient(150deg,#fff8e1,#ffe9a8);border:1px solid var(--gold);border-radius:16px;padding:20px;margin-top:8px}
+
+  /* ---------- Good deed ---------- */
+  .deed-card{max-width:560px;margin:0 auto;text-align:center;background:linear-gradient(150deg,#ffffff,#e6f4ee);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;box-shadow:var(--shadow)}
+  .deed-card .label{color:var(--gold-deep);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  .deed-card .deed-text{font-size:1.3rem;font-weight:800;color:var(--green-deep);margin:14px 0 6px}
+  .deed-check{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;margin:18px 0 8px;cursor:pointer}
+  .deed-check input{width:22px;height:22px;accent-color:var(--green);cursor:pointer}
+  .streak{font-weight:800;color:var(--gold-deep);font-size:1.05rem}
+
   /* ---------- Pricing ---------- */
   #pricing{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
@@ -239,21 +268,51 @@
     <p class="sub">Fresh episodes from Wise Little Minds.</p>
     <div class="video-grid">
       <article class="video-card">
-        <video controls preload="metadata" poster="videos/greed-ka-lesson.jpg" src="videos/greed-ka-lesson.mp4"></video>
+        <video controls preload="metadata" poster="videos/a-little-bite-beautiful-sunnah.jpg" src="videos/a-little-bite-beautiful-sunnah.mp4"></video>
         <div class="video-info">
           <span class="badge">Featured</span>
-          <h3>Greed Ka Lesson</h3>
-          <span class="dur">0:30</span>
-          <p>Two brothers learn why greed never wins — a lesson in sharing and gratitude.</p>
+          <h3>A Little Bite. A Beautiful Sunnah.</h3>
+          <span class="dur">1:10</span>
+          <p>Amina drops a piece of bread and learns the sunnah of picking it up, cleaning off any dirt, and eating it. Based on Sahih Muslim 2033d.</p>
+          <div class="video-actions">
+            <button class="btn-copy" type="button" id="copy-link">Copy Video Link</button>
+          </div>
+          <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
       <article class="episode-card">
         <div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M33 3a21 21 0 1 0 0 42 17 17 0 1 1 0-42z" fill="#fff8e1"/><path d="M39 8l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#fff8e1"/></svg></div>
         <span class="badge">Coming soon</span>
-        <h3>A Little Bite. A Beautiful Sunnah.</h3>
-        <span class="dur">1:10</span>
-        <p>Amina drops a piece of bread and learns the sunnah of picking it up. Based on Sahih Muslim 2033d.</p>
+        <h3>Next Episode</h3>
+        <p>A brand-new story is on its way. Stay tuned!</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4b. Kids' quiz -->
+<section id="quiz">
+  <div class="wrap">
+    <h2>Test Yourself!</h2>
+    <p class="sub">Did you watch the video? Answer and earn your star.</p>
+    <div class="quiz-box" id="quiz-box">
+      <div id="quiz-questions"></div>
+      <div class="quiz-score" id="quiz-score"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4c. Good deed of the day -->
+<section id="good-deed">
+  <div class="wrap">
+    <h2>Good Deed of the Day</h2>
+    <p class="sub">One small good deed every day makes a big difference.</p>
+    <div class="deed-card">
+      <span class="label">Today's good deed</span>
+      <p class="deed-text" id="deed-text"></p>
+      <label class="deed-check"><input type="checkbox" id="deed-done"> I did it today!</label>
+      <p class="streak" id="deed-streak">Your streak: 0 days</p>
+      <button class="btn btn-green" type="button" id="next-deed" style="margin-top:16px">Show another deed</button>
     </div>
   </div>
 </section>
@@ -577,6 +636,170 @@
     document.getElementById('signup-form').style.display = 'none';
     document.getElementById('signup-thanks').style.display = 'block';
   });
+
+  /* Copy video link (clipboard with fallback) */
+  var copyBtn = document.getElementById('copy-link');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href.split('#')[0];
+      function done(){
+        copyBtn.textContent = 'Link copied!';
+        setTimeout(function(){ copyBtn.textContent = 'Copy Video Link'; }, 2000);
+      }
+      function fallbackCopy(text){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url); done(); });
+      } else {
+        fallbackCopy(url);
+        done();
+      }
+    });
+  }
+
+  /* Kids' quiz — 5 questions, instant feedback, final score */
+  var quizData = [
+    { q:'What should you do if a piece of bread falls on the floor?', options:['Pick it up, clean off any dirt, and eat it.','Leave it there for Shaytan.','Throw it in the bin.'], answer:0 },
+    { q:'What do we say before eating?', options:['Alhamdulillah','Bismillah','Assalamu Alaikum'], answer:1 },
+    { q:'Who teaches Amina the sunnah in the video?', options:['Shaytan','Her friend','Her mother'], answer:2 },
+    { q:'Why do we not leave fallen food for Shaytan?', options:['Because Shaytan does not like bread.','Because the floor is dirty.','Because food is a blessing from Allah and we should not waste it.'], answer:2 },
+    { q:'What do we say after eating?', options:['Bismillah','Goodbye','Alhamdulillah'], answer:2 }
+  ];
+  var quizBox = document.getElementById('quiz-questions');
+  var quizScoreEl = document.getElementById('quiz-score');
+  var quizScore = 0, quizAnswered = 0;
+  if (quizBox) {
+    quizData.forEach(function(item, qi){
+      var qDiv = document.createElement('div');
+      qDiv.className = 'quiz-q';
+      var h = document.createElement('h3');
+      h.textContent = (qi + 1) + '. ' + item.q;
+      qDiv.appendChild(h);
+      var optsDiv = document.createElement('div');
+      optsDiv.className = 'quiz-opts';
+      var fb = document.createElement('p');
+      fb.className = 'quiz-feedback';
+      item.options.forEach(function(opt, oi){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', function(){
+          if (qDiv.dataset.done) return;
+          qDiv.dataset.done = '1';
+          var btns = optsDiv.querySelectorAll('.quiz-opt');
+          btns.forEach(function(b){ b.disabled = true; });
+          if (oi === item.answer) {
+            btn.classList.add('correct');
+            fb.textContent = 'Correct! MashaAllah!';
+            fb.classList.add('good');
+            quizScore++;
+          } else {
+            btn.classList.add('wrong');
+            btns[item.answer].classList.add('correct');
+            fb.textContent = 'Not quite — the right answer is: ' + item.options[item.answer];
+            fb.classList.add('bad');
+          }
+          quizAnswered++;
+          if (quizAnswered === quizData.length) {
+            quizScoreEl.textContent = quizScore === quizData.length
+              ? '★ You got ' + quizScore + ' out of ' + quizData.length + ' — MashaAllah, little star! ★'
+              : 'You got ' + quizScore + ' out of ' + quizData.length + ' — well done! Watch the video again and try for 5 stars!';
+            quizScoreEl.style.display = 'block';
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+      qDiv.appendChild(optsDiv);
+      qDiv.appendChild(fb);
+      quizBox.appendChild(qDiv);
+    });
+  }
+
+  /* Good Deed of the Day — daily deed + localStorage streak */
+  var deeds = [
+    'Help your mother',
+    'Share your toys',
+    'Say Bismillah before eating',
+    'Smile at someone',
+    'Thank Allah for your food'
+  ];
+  var deedText = document.getElementById('deed-text');
+  var deedDone = document.getElementById('deed-done');
+  var deedStreak = document.getElementById('deed-streak');
+  var deedIdx = 0;
+  function todayStr(d){ return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function dayOfYear(d){ return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); }
+  function getStreak(){
+    try { return parseInt(window.localStorage.getItem('wlm-deed-streak') || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function setStreak(n){
+    try { window.localStorage.setItem('wlm-deed-streak', String(n)); } catch (e) {}
+  }
+  function getLastDate(){
+    try { return window.localStorage.getItem('wlm-deed-last-date') || ''; } catch (e) { return ''; }
+  }
+  function setLastDate(s){
+    try { window.localStorage.setItem('wlm-deed-last-date', s); } catch (e) {}
+  }
+  function isDoneToday(){
+    try { return window.localStorage.getItem('wlm-deed-done') === todayStr(new Date()); } catch (e) { return false; }
+  }
+  function setDoneToday(on){
+    try {
+      if (on) { window.localStorage.setItem('wlm-deed-done', todayStr(new Date())); }
+      else { window.localStorage.removeItem('wlm-deed-done'); }
+    } catch (e) {}
+  }
+  function showDeed(i){
+    deedIdx = i;
+    deedText.textContent = deeds[i];
+  }
+  function renderStreak(){
+    var n = getStreak();
+    deedStreak.textContent = 'Your streak: ' + n + (n === 1 ? ' day' : ' days');
+  }
+  if (deedText && deedDone && deedStreak) {
+    // Reset a broken streak: if the last checked day is neither today nor yesterday, start over.
+    var today = new Date();
+    var tStr = todayStr(today);
+    var y = new Date(today); y.setDate(y.getDate() - 1);
+    var last = getLastDate();
+    if (last && last !== tStr && last !== todayStr(y)) { setStreak(0); setLastDate(''); }
+    deedIdx = dayOfYear(today) % deeds.length;
+    showDeed(deedIdx);
+    deedDone.checked = isDoneToday();
+    renderStreak();
+    document.getElementById('next-deed').addEventListener('click', function(){
+      showDeed((deedIdx + 1) % deeds.length);
+    });
+    deedDone.addEventListener('change', function(){
+      var t = todayStr(new Date());
+      if (deedDone.checked) {
+        var lastDate = getLastDate();
+        var yest = new Date(); yest.setDate(yest.getDate() - 1);
+        var streak = (lastDate === todayStr(yest)) ? getStreak() + 1 : (lastDate === t ? getStreak() : 1);
+        setStreak(streak);
+        setLastDate(t);
+        setDoneToday(true);
+      } else {
+        setDoneToday(false);
+        if (getLastDate() === t) {
+          setStreak(Math.max(0, getStreak() - 1));
+          setLastDate('');
+        }
+      }
+      renderStreak();
+    });
+  }
 
   /* Parents FAQ accordion */
   document.querySelectorAll('.faq-item').forEach(function(item){
