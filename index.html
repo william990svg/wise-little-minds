@@ -152,6 +152,12 @@
   .sponsored-note{text-align:center;margin-top:20px}
   .btn-sponsored{display:inline-block;background:#fff;border:2px dashed var(--green);color:var(--green-deep);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none}
   .btn-copy:hover{background:#e6f4ee}
+  .quiz-prompt{display:none;margin-top:14px;padding:14px 16px;border:2px solid var(--gold);background:linear-gradient(150deg,#fff8e1,#ffe9a8);border-radius:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .quiz-prompt.show{display:flex}
+  .quiz-prompt span{font-weight:800;color:var(--green-deep)}
+  .btn-quiz{background:var(--green);color:#fff;border:none;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer}
+  .quiz-box.quiz-flash{animation:quizflash 1s ease-in-out 3}
+  @keyframes quizflash{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 4px var(--gold),0 0 24px rgba(242,178,52,.7)}}
   .teaser-note{color:var(--muted);font-size:.9rem;margin-top:12px}
 
   /* ---------- Quiz ---------- */
@@ -254,7 +260,7 @@
     <p class="sub">Fresh episodes from Wise Little Minds.</p>
     <div class="video-grid">
       <article class="video-card">
-        <video controls preload="metadata" poster="videos/a-little-bite-beautiful-sunnah.jpg" src="videos/a-little-bite-beautiful-sunnah.mp4"></video>
+        <video id="video-ep1" controls preload="metadata" poster="videos/a-little-bite-beautiful-sunnah.jpg" src="videos/a-little-bite-beautiful-sunnah.mp4"></video>
         <div class="video-info">
           <span class="badge">Episode 1</span>
           <h3>A Little Bite. A Beautiful Sunnah.</h3>
@@ -263,11 +269,12 @@
           <div class="video-actions">
             <button class="btn-copy" type="button" id="copy-link">Copy Video Link</button>
           </div>
+          <div class="quiz-prompt" id="quiz-prompt-1"><span>🎉 Episode complete! Ready to test yourself?</span><button class="btn-quiz" type="button" data-target="quiz-box">Take the Episode 1 quiz</button></div>
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
       <article class="video-card">
-        <video controls preload="metadata" poster="videos/say-bismillah.jpg" src="videos/say-bismillah.mp4"></video>
+        <video id="video-ep2" controls preload="metadata" poster="videos/say-bismillah.jpg" src="videos/say-bismillah.mp4"></video>
         <div class="video-info">
           <span class="badge">Episode 2</span>
           <h3>Say Bismillah</h3>
@@ -276,6 +283,7 @@
           <div class="video-actions">
             <button class="btn-copy" type="button" id="copy-link-2">Copy Video Link</button>
           </div>
+          <div class="quiz-prompt" id="quiz-prompt-2"><span>🎉 Episode complete! Ready to test yourself?</span><button class="btn-quiz" type="button" data-target="quiz-box-2">Take the Episode 2 quiz</button></div>
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
@@ -773,6 +781,29 @@
   }
   buildQuiz('quiz-questions', 'quiz-score', quizData);
   buildQuiz('quiz-questions-2', 'quiz-score-2', quizData2);
+  /* Auto-show the episode quiz when its video finishes */
+  function wireEpisodeQuiz(videoId, quizId, promptId){
+    var v = document.getElementById(videoId);
+    var q = document.getElementById(quizId);
+    var p = document.getElementById(promptId);
+    if (!v || !q) return;
+    v.addEventListener('ended', function(){
+      if (p) p.classList.add('show');
+      q.scrollIntoView({ behavior:'smooth', block:'start' });
+      q.classList.remove('quiz-flash');
+      void q.offsetWidth;
+      q.classList.add('quiz-flash');
+    });
+  }
+  wireEpisodeQuiz('video-ep1', 'quiz-box', 'quiz-prompt-1');
+  wireEpisodeQuiz('video-ep2', 'quiz-box-2', 'quiz-prompt-2');
+  /* Quiz prompt buttons scroll to their episode quiz */
+  document.querySelectorAll('.btn-quiz').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = document.getElementById(btn.getAttribute('data-target'));
+      if (t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
 
   /* Good Deed of the Day — daily deed + localStorage streak */
   var deeds = [
