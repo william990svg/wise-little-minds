@@ -158,6 +158,11 @@
   .btn-quiz{background:var(--green);color:#fff;border:none;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem;cursor:pointer}
   .quiz-box.quiz-flash{animation:quizflash 1s ease-in-out 3}
   @keyframes quizflash{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 4px var(--gold),0 0 24px rgba(242,178,52,.7)}}
+  .download-note{margin-top:10px;font-size:.9rem;color:var(--muted)}
+  .download-note a{color:var(--green);font-weight:700}
+  .dl-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--green-deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;max-width:90vw;text-align:center}
+  .dl-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .dl-toast a{color:var(--gold-soft);font-weight:800}
   .teaser-note{color:var(--muted);font-size:.9rem;margin-top:12px}
 
   /* ---------- Quiz ---------- */
@@ -270,6 +275,7 @@
             <button class="btn-copy" type="button" id="copy-link">Copy Video Link</button>
           </div>
           <div class="quiz-prompt" id="quiz-prompt-1"><span>🎉 Episode complete! Ready to test yourself?</span><button class="btn-quiz" type="button" data-target="quiz-box">Take the Episode 1 quiz</button></div>
+          <p class="download-note">Want to download this video? <a href="#pricing">Buy Premium</a>.</p>
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
@@ -284,6 +290,7 @@
             <button class="btn-copy" type="button" id="copy-link-2">Copy Video Link</button>
           </div>
           <div class="quiz-prompt" id="quiz-prompt-2"><span>🎉 Episode complete! Ready to test yourself?</span><button class="btn-quiz" type="button" data-target="quiz-box-2">Take the Episode 2 quiz</button></div>
+          <p class="download-note">Want to download this video? <a href="#pricing">Buy Premium</a>.</p>
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
@@ -565,6 +572,9 @@
   </div>
 </footer>
 
+<!-- Download prompt toast (shows on video right-click) -->
+<div class="dl-toast" id="dl-toast">Want to download this video? <a href="#pricing">Buy Premium</a>.</div>
+
 <!-- Checkout dialog -->
 <div class="modal-back" id="modal-back" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
@@ -805,8 +815,17 @@
     });
   });
   /* Block right-click save on videos (casual-copy deterrent) */
+  var dlToast = document.getElementById('dl-toast');
+  var dlToastTimer = null;
   document.querySelectorAll('video').forEach(function(v){
-    v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    v.addEventListener('contextmenu', function(e){
+      e.preventDefault();
+      if (dlToast) {
+        dlToast.classList.add('show');
+        if (dlToastTimer) clearTimeout(dlToastTimer);
+        dlToastTimer = setTimeout(function(){ dlToast.classList.remove('show'); }, 4000);
+      }
+    });
   });
 
   /* Good Deed of the Day — daily deed + localStorage streak */
