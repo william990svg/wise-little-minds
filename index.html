@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Monetag Popunder — WLM Popunder (12366235) -->
-  <script>(function(s){s.dataset.zone='12366235',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   <!-- Monetag Push Notifications — WLM Push (12366249) -->
   <script src="https://5gvci.com/act/files/tag.min.js?z=12366249" data-cfasync="false" async></script>
   <!-- Monetag Vignette Banner — WLM Vignette (12366321) -->
@@ -284,26 +282,10 @@
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
-      <article class="video-card">
-        <video id="video-ep3" controls preload="metadata" poster="videos/mariams-promise.jpg" src="videos/mariams-promise.mp4"></video>
-        <div class="video-info">
-          <span class="badge">Episode 3</span>
-          <h3>Mariam's Promise</h3>
-          <span class="dur">1:09</span>
-          <p>Mariam finds a treasure map in the garden, and a new friend joins her hunt for the golden star. A story about kindness — and a promise that teaches us: be kind today, tomorrow isn't promised. Based on Sahih Muslim 2699a.</p>
-          <div class="video-actions">
-            <button class="btn-copy" type="button" id="copy-link-3">Copy Video Link</button>
-            <a class="btn-download" href="videos/mariams-promise.mp4" download>↓ Download video</a>
-          </div>
-          <div class="quiz-prompt" id="quiz-prompt-3"><span>🎉 Episode complete! Ready to test yourself?</span><button class="btn-quiz" type="button" data-target="quiz-box-3">Take the Episode 3 quiz</button></div>
-          <p class="download-note">Video free download karein — aik click mein aapki gallery mein save ho jaye gi.</p>
-          <p class="teaser-note">Loved it? A teaser is coming soon to our Instagram &amp; Facebook — follow us there for clips.</p>
-        </div>
-      </article>
       <article class="episode-card">
         <div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M33 3a21 21 0 1 0 0 42 17 17 0 1 1 0-42z" fill="#fff8e1"/><path d="M39 8l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#fff8e1"/></svg></div>
         <span class="badge">Coming soon</span>
-        <h3>Episode 4</h3>
+        <h3>Episode 3</h3>
         <p>A brand-new story is on its way. Stay tuned!</p>
       </article>
     </div>
@@ -328,8 +310,6 @@
       <a class="btn btn-gold" href="#videos">Watch now</a>
       <a class="btn btn-ghost" href="#series">Browse series</a>
     </div>
-    <video class="hero-video" controls preload="metadata" poster="videos/overview.jpg" src="videos/overview.mp4"></video>
-    <p class="hero-video-cap">Watch: what you'll find on our website.</p>
   </div>
   <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 44h1200V22c-200 14-400 14-600 0S200 8 0 22z" fill="#fdf6e3"/></svg></div>
 </section>
@@ -362,11 +342,6 @@
       <h3 class="quiz-ep">Episode 2 — Say Bismillah<span class="quiz-ep-stars" id="quiz-ep2-stars"></span></h3>
       <div id="quiz-questions-2"></div>
       <div class="quiz-score" id="quiz-score-2"></div>
-    </div>
-    <div class="quiz-box" id="quiz-box-3">
-      <h3 class="quiz-ep">Episode 3 — Mariam's Promise<span class="quiz-ep-stars" id="quiz-ep3-stars"></span></h3>
-      <div id="quiz-questions-3"></div>
-      <div class="quiz-score" id="quiz-score-3"></div>
     </div>
   </div>
 </section>
@@ -695,13 +670,6 @@
     { q:'What does Amina do before buying the toy on the tablet?', options:['She buys it quickly before Mama notices.','She asks her Mama first.','She hides the tablet.'], answer:1 },
     { q:'What happens every time Amina says Bismillah?', options:['Shaytan gets stronger.','Shaytan disappears.','Nothing happens.'], answer:1 }
   ];
-  var quizData3 = [
-    { q:'What did Mariam find in the garden?', options:['A treasure map','A golden star','A lost kitten','A football'], answer:0 },
-    { q:'Who joined Mariam on the treasure hunt?', options:['The boys who laughed at her','Her mother','The girl in the blue hijab','Shaytan'], answer:2 },
-    { q:'What was inside the treasure chest?', options:['A piece of bread','A golden star','A treasure map','A football'], answer:1 },
-    { q:'What did Mariam promise her friend?', options:['To find another star','To tell her mother','To say Bismillah','To play again tomorrow'], answer:3 },
-    { q:'What did the video teach us?', options:['Never play in the garden','Be kind today — tomorrow is not promised','Treasure maps are real','Always win the game'], answer:1 }
-  ];
   /* Quiz stars + streak — saved in localStorage.
      Stars: 5/5 earns 1 star, at most 1 per episode per day.
      Streak: any finished quiz counts, once per day, consecutive days only. */
@@ -737,8 +705,6 @@
     if (e1) e1.textContent = quizEpStars('quiz-questions') > 0 ? ' ★ ' + quizEpStars('quiz-questions') : '';
     var e2 = document.getElementById('quiz-ep2-stars');
     if (e2) e2.textContent = quizEpStars('quiz-questions-2') > 0 ? ' ★ ' + quizEpStars('quiz-questions-2') : '';
-    var e3 = document.getElementById('quiz-ep3-stars');
-    if (e3) e3.textContent = quizEpStars('quiz-questions-3') > 0 ? ' ★ ' + quizEpStars('quiz-questions-3') : '';
   }
   function buildQuiz(qId, sId, data){
     var quizBox = document.getElementById(qId);
@@ -803,7 +769,6 @@
   }
   buildQuiz('quiz-questions', 'quiz-score', quizData);
   buildQuiz('quiz-questions-2', 'quiz-score-2', quizData2);
-  buildQuiz('quiz-questions-3', 'quiz-score-3', quizData3);
   updateQuizStats();
   /* Auto-show the episode quiz when its video finishes */
   function wireEpisodeQuiz(videoId, quizId, promptId){
@@ -821,7 +786,6 @@
   }
   wireEpisodeQuiz('video-ep1', 'quiz-box', 'quiz-prompt-1');
   wireEpisodeQuiz('video-ep2', 'quiz-box-2', 'quiz-prompt-2');
-  wireEpisodeQuiz('video-ep3', 'quiz-box-3', 'quiz-prompt-3');
   /* Quiz prompt buttons scroll to their episode quiz */
   document.querySelectorAll('.btn-quiz').forEach(function(btn){
     btn.addEventListener('click', function(){
