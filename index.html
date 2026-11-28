@@ -184,6 +184,8 @@
   .quiz-feedback.good{color:var(--green)}
   .quiz-feedback.bad{color:#922b21}
   .quiz-score{display:none;text-align:center;font-size:1.2rem;font-weight:800;color:var(--green-deep);background:linear-gradient(150deg,#fff8e1,#ffe9a8);border:1px solid var(--gold);border-radius:16px;padding:20px;margin-top:8px}
+  .quiz-stats{text-align:center;font-weight:800;color:var(--green-deep);font-size:1.1rem;margin:6px 0 18px}
+  .quiz-ep-stars{color:var(--gold-deep);font-weight:800}
 
   /* ---------- Good deed ---------- */
   .deed-card{max-width:560px;margin:0 auto;text-align:center;background:linear-gradient(150deg,#ffffff,#e6f4ee);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;box-shadow:var(--shadow)}
@@ -329,13 +331,14 @@
   <div class="wrap">
     <h2>Test Yourself!</h2>
     <p class="sub">Pick an episode, answer, and earn your star.</p>
+    <p class="quiz-stats" id="quiz-stats">★ Stars: <span id="quiz-stars">0</span> &nbsp;·&nbsp; Streak: <span id="quiz-streak">0</span> days</p>
     <div class="quiz-box" id="quiz-box">
-      <h3 class="quiz-ep">Episode 1 — A Little Bite. A Beautiful Sunnah.</h3>
+      <h3 class="quiz-ep">Episode 1 — A Little Bite. A Beautiful Sunnah.<span class="quiz-ep-stars" id="quiz-ep1-stars"></span></h3>
       <div id="quiz-questions"></div>
       <div class="quiz-score" id="quiz-score"></div>
     </div>
     <div class="quiz-box" id="quiz-box-2">
-      <h3 class="quiz-ep">Episode 2 — Say Bismillah</h3>
+      <h3 class="quiz-ep">Episode 2 — Say Bismillah<span class="quiz-ep-stars" id="quiz-ep2-stars"></span></h3>
       <div id="quiz-questions-2"></div>
       <div class="quiz-score" id="quiz-score-2"></div>
     </div>
@@ -664,6 +667,42 @@
     { q:'What does Amina do before buying the toy on the tablet?', options:['She buys it quickly before Mama notices.','She asks her Mama first.','She hides the tablet.'], answer:1 },
     { q:'What happens every time Amina says Bismillah?', options:['Shaytan gets stronger.','Shaytan disappears.','Nothing happens.'], answer:1 }
   ];
+  /* Quiz stars + streak — saved in localStorage.
+     Stars: 5/5 earns 1 star, at most 1 per episode per day.
+     Streak: any finished quiz counts, once per day, consecutive days only. */
+  function quizTodayStr(d){ return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function quizStoreGet(k, def){ try { var v = window.localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } }
+  function quizStoreSet(k, v){ try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function quizStarsTotal(){ return parseInt(quizStoreGet('wlm-quiz-stars', '0'), 10) || 0; }
+  function quizEpStars(qId){ return parseInt(quizStoreGet('wlm-quiz-stars-' + qId, '0'), 10) || 0; }
+  function quizStreakDays(){ return parseInt(quizStoreGet('wlm-quiz-streak', '0'), 10) || 0; }
+  function updateQuizStreak(){
+    var today = quizTodayStr(new Date());
+    var last = quizStoreGet('wlm-quiz-last-date', '');
+    if (last === today) return;
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var streak = (last === quizTodayStr(y)) ? quizStreakDays() + 1 : 1;
+    quizStoreSet('wlm-quiz-streak', String(streak));
+    quizStoreSet('wlm-quiz-last-date', today);
+  }
+  function awardQuizStar(qId){
+    var today = quizTodayStr(new Date());
+    if (quizStoreGet('wlm-quiz-star-' + qId + '-' + today, '') === '1') return false;
+    quizStoreSet('wlm-quiz-star-' + qId + '-' + today, '1');
+    quizStoreSet('wlm-quiz-stars', String(quizStarsTotal() + 1));
+    quizStoreSet('wlm-quiz-stars-' + qId, String(quizEpStars(qId) + 1));
+    return true;
+  }
+  function updateQuizStats(){
+    var sEl = document.getElementById('quiz-stars');
+    if (sEl) sEl.textContent = String(quizStarsTotal());
+    var stEl = document.getElementById('quiz-streak');
+    if (stEl) stEl.textContent = String(quizStreakDays());
+    var e1 = document.getElementById('quiz-ep1-stars');
+    if (e1) e1.textContent = quizEpStars('quiz-questions') > 0 ? ' ★ ' + quizEpStars('quiz-questions') : '';
+    var e2 = document.getElementById('quiz-ep2-stars');
+    if (e2) e2.textContent = quizEpStars('quiz-questions-2') > 0 ? ' ★ ' + quizEpStars('quiz-questions-2') : '';
+  }
   function buildQuiz(qId, sId, data){
     var quizBox = document.getElementById(qId);
     var quizScoreEl = document.getElementById(sId);
@@ -705,6 +744,15 @@
               quizScoreEl.textContent = quizScore === data.length
                 ? '★ You got ' + quizScore + ' out of ' + data.length + ' — MashaAllah, little star! ★'
                 : 'You got ' + quizScore + ' out of ' + data.length + ' — well done! Watch the video again and try for 5 stars!';
+              updateQuizStreak();
+              if (quizScore === data.length) {
+                if (awardQuizStar(qId)) {
+                  quizScoreEl.textContent += ' You earned a star!';
+                } else {
+                  quizScoreEl.textContent += ' Star already earned today — come back tomorrow for another!';
+                }
+              }
+              updateQuizStats();
               quizScoreEl.style.display = 'block';
             }
           });
@@ -718,6 +766,7 @@
   }
   buildQuiz('quiz-questions', 'quiz-score', quizData);
   buildQuiz('quiz-questions-2', 'quiz-score-2', quizData2);
+  updateQuizStats();
   /* Auto-show the episode quiz when its video finishes */
   function wireEpisodeQuiz(videoId, quizId, promptId){
     var v = document.getElementById(videoId);
