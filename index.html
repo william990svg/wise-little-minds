@@ -470,7 +470,7 @@
         <p class="dua-source" id="dua-source">Sahih al-Bukhari 5376</p>
         <audio id="dua-audio" controls preload="none" src="videos/dua-1.mp3"></audio>
         <p class="dua-listen">Listen — first the Arabic dua, then its English translation.</p>
-        <button class="btn btn-green" type="button" id="next-dua">Next dua</button>
+        <button class="btn btn-green" type="button" id="next-dua" style="display:none">Next dua</button>
       </div>
       <div class="feature-card">
         <span class="label">Did you know?</span>
@@ -601,12 +601,9 @@
     card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
   });
 
-  /* Dua of the Day — cycles through 4 duas */
+  /* Dua of the Day — only Bismillah for now; a new dua goes on the site only after his approval */
   var duas = [
-    { when:'Before eating', arabic:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', translit:'Bismillahir-Rahmanir-Rahim', meaning:'In the name of Allah, the Most Gracious, the Most Merciful.', source:'Sahih al-Bukhari 5376' },
-    { when:'After eating', arabic:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَ وَسَقَى وَسَوَّغَهُ وَجَعَلَ لَهُ مَخْرَجًا', translit:"Alhamdu lillahil-ladhi at'ama wa saqa wa sawwaghahu wa ja'ala lahu makhraja.", meaning:'All praise is for Allah, who gave food and drink, made it easy to swallow, and made a way out for it.', source:'Sunan Abi Dawud 3851' },
-    { when:'Before sleeping', arabic:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', translit:'Bismika Allahumma amutu wa ahya.', meaning:'In Your name, O Allah, I die and I live.', source:'Sahih al-Bukhari 6324' },
-    { when:'For parents', arabic:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', translit:'Rabbi irhamhuma kama rabbayani sagheeran.', meaning:'My Lord, have mercy on them as they raised me when I was small.', source:'Quran 17:24' }
+    { when:'Before eating', arabic:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', translit:'Bismillahir-Rahmanir-Rahim', meaning:'In the name of Allah, the Most Gracious, the Most Merciful.', source:'Sahih al-Bukhari 5376' }
   ];
   var duaIdx = 0;
   function showDua(i){
