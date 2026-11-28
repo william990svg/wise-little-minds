@@ -331,7 +331,7 @@
   <div class="wrap">
     <h2>Test Yourself!</h2>
     <p class="sub">Pick an episode, answer, and earn your star.</p>
-    <p class="quiz-stats" id="quiz-stats">★ Stars: <span id="quiz-stars">0</span> &nbsp;·&nbsp; Streak: <span id="quiz-streak">0</span> days</p>
+    <p class="quiz-stats" id="quiz-stats">★ Stars: <span id="quiz-stars">0</span> &nbsp;·&nbsp; Streak: <span id="quiz-streak">0 days</span></p>
     <div class="quiz-box" id="quiz-box">
       <h3 class="quiz-ep">Episode 1 — A Little Bite. A Beautiful Sunnah.<span class="quiz-ep-stars" id="quiz-ep1-stars"></span></h3>
       <div id="quiz-questions"></div>
@@ -697,7 +697,7 @@
     var sEl = document.getElementById('quiz-stars');
     if (sEl) sEl.textContent = String(quizStarsTotal());
     var stEl = document.getElementById('quiz-streak');
-    if (stEl) stEl.textContent = String(quizStreakDays());
+    if (stEl) stEl.textContent = quizStreakDays() + (quizStreakDays() === 1 ? ' day' : ' days');
     var e1 = document.getElementById('quiz-ep1-stars');
     if (e1) e1.textContent = quizEpStars('quiz-questions') > 0 ? ' ★ ' + quizEpStars('quiz-questions') : '';
     var e2 = document.getElementById('quiz-ep2-stars');
