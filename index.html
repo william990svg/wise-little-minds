@@ -68,6 +68,8 @@
   .hero h1{color:#fff;font-size:2.3rem;max-width:640px;margin:0 auto 14px}
   .hero p{color:#d9efe4;max-width:560px;margin:0 auto 28px;font-size:1.08rem}
   .hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-video{max-width:400px;width:100%;border-radius:18px;margin:30px auto 0;display:block;box-shadow:var(--shadow)}
+  .hero-video-cap{color:#d9efe4;font-size:.95rem;margin-top:10px}
   .hero-scene{position:relative;height:210px;margin:0 auto 26px;max-width:640px;perspective:900px}
   .moon3d{position:absolute;left:50%;top:8px;transform:translateX(-50%);transform-style:preserve-3d}
   .moon{width:130px;height:130px;border-radius:50%;background:transparent;box-shadow:30px 16px 0 0 var(--gold);filter:drop-shadow(0 0 26px rgba(242,178,52,.5));transform:rotateY(-20deg) rotateX(10deg);animation:floaty 6s ease-in-out infinite}
@@ -164,6 +166,7 @@
   .btn-download:hover{transform:translateY(-2px)}
   #dua-audio{width:100%;margin-top:12px}
   .dua-listen{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .dua-source{font-size:.85rem;color:var(--muted);margin-top:4px}
   .ig-float{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:70;text-decoration:none}
   .ig-float:hover{transform:scale(1.06)}
   .teaser-note{color:var(--muted);font-size:.9rem;margin-top:12px}
@@ -281,10 +284,26 @@
           <p class="teaser-note">Loved it? The teaser is on our Instagram &amp; Facebook — follow us there for clips.</p>
         </div>
       </article>
+      <article class="video-card">
+        <video id="video-ep3" controls preload="metadata" poster="videos/mariams-promise.jpg" src="videos/mariams-promise.mp4"></video>
+        <div class="video-info">
+          <span class="badge">Episode 3</span>
+          <h3>Mariam's Promise</h3>
+          <span class="dur">1:09</span>
+          <p>Mariam finds a treasure map in the garden, and a new friend joins her hunt for the golden star. A story about kindness — and a promise that teaches us: be kind today, tomorrow isn't promised. Based on Sahih Muslim 2699a.</p>
+          <div class="video-actions">
+            <button class="btn-copy" type="button" id="copy-link-3">Copy Video Link</button>
+            <a class="btn-download" href="videos/mariams-promise.mp4" download>↓ Download video</a>
+          </div>
+          <div class="quiz-prompt" id="quiz-prompt-3"><span>🎉 Episode complete! Ready to test yourself?</span><button class="btn-quiz" type="button" data-target="quiz-box-3">Take the Episode 3 quiz</button></div>
+          <p class="download-note">Video free download karein — aik click mein aapki gallery mein save ho jaye gi.</p>
+          <p class="teaser-note">Loved it? A teaser is coming soon to our Instagram &amp; Facebook — follow us there for clips.</p>
+        </div>
+      </article>
       <article class="episode-card">
         <div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M33 3a21 21 0 1 0 0 42 17 17 0 1 1 0-42z" fill="#fff8e1"/><path d="M39 8l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" fill="#fff8e1"/></svg></div>
         <span class="badge">Coming soon</span>
-        <h3>Episode 3</h3>
+        <h3>Episode 4</h3>
         <p>A brand-new story is on its way. Stay tuned!</p>
       </article>
     </div>
@@ -309,6 +328,8 @@
       <a class="btn btn-gold" href="#videos">Watch now</a>
       <a class="btn btn-ghost" href="#series">Browse series</a>
     </div>
+    <video class="hero-video" controls preload="metadata" poster="videos/overview.jpg" src="videos/overview.mp4"></video>
+    <p class="hero-video-cap">Watch: what you'll find on our website.</p>
   </div>
   <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 44h1200V22c-200 14-400 14-600 0S200 8 0 22z" fill="#fdf6e3"/></svg></div>
 </section>
@@ -341,6 +362,11 @@
       <h3 class="quiz-ep">Episode 2 — Say Bismillah<span class="quiz-ep-stars" id="quiz-ep2-stars"></span></h3>
       <div id="quiz-questions-2"></div>
       <div class="quiz-score" id="quiz-score-2"></div>
+    </div>
+    <div class="quiz-box" id="quiz-box-3">
+      <h3 class="quiz-ep">Episode 3 — Mariam's Promise<span class="quiz-ep-stars" id="quiz-ep3-stars"></span></h3>
+      <div id="quiz-questions-3"></div>
+      <div class="quiz-score" id="quiz-score-3"></div>
     </div>
   </div>
 </section>
@@ -447,6 +473,7 @@
         <p class="arabic" id="dua-arabic">بِسْمِ اللَّهِ</p>
         <p class="translit" id="dua-translit">Bismillah</p>
         <p class="meaning" id="dua-meaning">In the name of Allah.</p>
+        <p class="dua-source" id="dua-source">Sahih al-Bukhari 5376</p>
         <audio id="dua-audio" controls preload="none" src="videos/dua-1.mp3"></audio>
         <p class="dua-listen">Suno — pehle Arabic dua, phir uska English tarjuma.</p>
         <button class="btn btn-green" type="button" id="next-dua">Next dua</button>
@@ -582,11 +609,11 @@
 
   /* Dua of the Day — cycles through 5 duas */
   var duas = [
-    { when:'Before eating', arabic:'بِسْمِ اللَّهِ', translit:'Bismillah', meaning:'In the name of Allah.' },
-    { when:'After eating', arabic:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ', translit:"Alhamdu lillahil-ladhi at'amana wa saqana wa ja'alana minal-muslimeen.", meaning:'All praise is for Allah, who fed us, gave us drink, and made us Muslims.' },
-    { when:'Before sleeping', arabic:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', translit:'Bismika Allahumma amutu wa ahya.', meaning:'In Your name, O Allah, I die and I live.' },
-    { when:'For parents', arabic:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', translit:'Rabbi irhamhuma kama rabbayani sagheera.', meaning:'My Lord, have mercy on them as they raised me when I was small.' },
-    { when:'When entering home', arabic:'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا', translit:"Bismillahi walajna, wa bismillahi kharajna, wa 'ala rabbina tawakkalna.", meaning:'In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.' }
+    { when:'Before eating', arabic:'بِسْمِ اللَّهِ', translit:'Bismillah', meaning:'In the name of Allah.', source:'Sahih al-Bukhari 5376' },
+    { when:'After eating', arabic:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', translit:"Alhamdu lillahil-ladhi at'amana wa saqana wa ja'alana muslimeen.", meaning:'All praise is for Allah, who fed us, gave us drink, and made us Muslims.', source:'Sunan Abi Dawud 3850' },
+    { when:'Before sleeping', arabic:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', translit:'Bismika Allahumma amutu wa ahya.', meaning:'In Your name, O Allah, I die and I live.', source:'Sahih al-Bukhari 6324' },
+    { when:'For parents', arabic:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', translit:'Rabbi irhamhuma kama rabbayani sagheeran.', meaning:'My Lord, have mercy on them as they raised me when I was small.', source:'Quran 17:24' },
+    { when:'When entering home', arabic:'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا', translit:"Bismillahi walajna, wa bismillahi kharajna, wa 'alallahi rabbina tawakkalna.", meaning:'In the name of Allah we enter, in the name of Allah we leave, and upon Allah, our Lord, we rely.', source:'Sunan Abi Dawud 5096' }
   ];
   var duaIdx = 0;
   function showDua(i){
@@ -595,6 +622,7 @@
     document.getElementById('dua-arabic').textContent = d.arabic;
     document.getElementById('dua-translit').textContent = d.translit;
     document.getElementById('dua-meaning').textContent = d.meaning;
+    document.getElementById('dua-source').textContent = d.source;
     var duaAudio = document.getElementById('dua-audio');
     if (duaAudio) { duaAudio.pause(); duaAudio.src = 'videos/dua-' + (i + 1) + '.mp3'; duaAudio.load(); }
   }
@@ -667,6 +695,13 @@
     { q:'What does Amina do before buying the toy on the tablet?', options:['She buys it quickly before Mama notices.','She asks her Mama first.','She hides the tablet.'], answer:1 },
     { q:'What happens every time Amina says Bismillah?', options:['Shaytan gets stronger.','Shaytan disappears.','Nothing happens.'], answer:1 }
   ];
+  var quizData3 = [
+    { q:'What did Mariam find in the garden?', options:['A treasure map','A golden star','A lost kitten','A football'], answer:0 },
+    { q:'Who joined Mariam on the treasure hunt?', options:['The boys who laughed at her','Her mother','The girl in the blue hijab','Shaytan'], answer:2 },
+    { q:'What was inside the treasure chest?', options:['A piece of bread','A golden star','A treasure map','A football'], answer:1 },
+    { q:'What did Mariam promise her friend?', options:['To find another star','To tell her mother','To say Bismillah','To play again tomorrow'], answer:3 },
+    { q:'What did the video teach us?', options:['Never play in the garden','Be kind today — tomorrow is not promised','Treasure maps are real','Always win the game'], answer:1 }
+  ];
   /* Quiz stars + streak — saved in localStorage.
      Stars: 5/5 earns 1 star, at most 1 per episode per day.
      Streak: any finished quiz counts, once per day, consecutive days only. */
@@ -702,6 +737,8 @@
     if (e1) e1.textContent = quizEpStars('quiz-questions') > 0 ? ' ★ ' + quizEpStars('quiz-questions') : '';
     var e2 = document.getElementById('quiz-ep2-stars');
     if (e2) e2.textContent = quizEpStars('quiz-questions-2') > 0 ? ' ★ ' + quizEpStars('quiz-questions-2') : '';
+    var e3 = document.getElementById('quiz-ep3-stars');
+    if (e3) e3.textContent = quizEpStars('quiz-questions-3') > 0 ? ' ★ ' + quizEpStars('quiz-questions-3') : '';
   }
   function buildQuiz(qId, sId, data){
     var quizBox = document.getElementById(qId);
@@ -766,6 +803,7 @@
   }
   buildQuiz('quiz-questions', 'quiz-score', quizData);
   buildQuiz('quiz-questions-2', 'quiz-score-2', quizData2);
+  buildQuiz('quiz-questions-3', 'quiz-score-3', quizData3);
   updateQuizStats();
   /* Auto-show the episode quiz when its video finishes */
   function wireEpisodeQuiz(videoId, quizId, promptId){
@@ -783,6 +821,7 @@
   }
   wireEpisodeQuiz('video-ep1', 'quiz-box', 'quiz-prompt-1');
   wireEpisodeQuiz('video-ep2', 'quiz-box-2', 'quiz-prompt-2');
+  wireEpisodeQuiz('video-ep3', 'quiz-box-3', 'quiz-prompt-3');
   /* Quiz prompt buttons scroll to their episode quiz */
   document.querySelectorAll('.btn-quiz').forEach(function(btn){
     btn.addEventListener('click', function(){
